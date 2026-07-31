@@ -1,0 +1,838 @@
+{
+  "name": "SampleCRM",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Schedule Your Free Automation Strategy Call",
+        "formDescription": "Ready to spend less time on repetitive work and more time growing your business? Complete this form and our team will evaluate your current processes, identify automation opportunities, and recommend a customized CRM and workflow solution. We'll get back to you within one business day.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "First Name"
+            },
+            {
+              "fieldLabel": "Last Name"
+            },
+            {
+              "fieldLabel": "Name of Company"
+            },
+            {
+              "fieldLabel": "Company Title"
+            },
+            {
+              "fieldLabel": "Email Address"
+            },
+            {
+              "fieldLabel": "Phone Number"
+            },
+            {
+              "fieldLabel": "Notes"
+            },
+            {
+              "fieldLabel": "Where did you learn about Valken?",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "LinkedIn"
+                  },
+                  {
+                    "option": "YouTube"
+                  },
+                  {
+                    "option": "Facebook"
+                  },
+                  {
+                    "option": "Others"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "options": {
+          "appendAttribution": true,
+          "customCss": "/* ==========================\n   FORM CONTAINER\n========================== */\n\nform{\n\n    position:relative;\n    overflow:hidden;\n\n    max-width:720px;\n\n    margin:50px auto;\n\n    padding:45px;\n\n    border-radius:24px;\n\n    background:\n        linear-gradient(\n            145deg,\n            rgba(255,255,255,.12),\n            rgba(255,255,255,.05)\n        );\n\n    backdrop-filter:blur(18px);\n\n    border:1px solid rgba(255,255,255,.15);\n\n    box-shadow:\n        0 25px 70px rgba(0,0,0,.45),\n        inset 0 1px rgba(255,255,255,.15);\n\n    transition:.45s;\n}\n\n/* Floating Aurora */\n\nform::before{\n\n    content:\"\";\n\n    position:absolute;\n\n    inset:-40%;\n\n    background:\n        radial-gradient(circle,#3b82f640 0%,transparent 45%),\n        radial-gradient(circle,#8b5cf640 0%,transparent 45%),\n        radial-gradient(circle,#06b6d440 0%,transparent 45%);\n\n    background-size:450px 450px;\n\n    animation:aurora 14s linear infinite;\n\n    opacity:.45;\n\n    pointer-events:none;\n\n}\n\n/* Sheen */\n\nform::after{\n\n    content:\"\";\n\n    position:absolute;\n\n    top:-80%;\n\n    left:-120%;\n\n    width:60%;\n\n    height:260%;\n\n    background:\n\n        linear-gradient(\n\n            rgba(255,255,255,0),\n\n            rgba(255,255,255,.35),\n\n            rgba(255,255,255,0)\n\n        );\n\n    transform:rotate(28deg);\n\n    transition:1.2s;\n\n    pointer-events:none;\n\n}\n\nform:hover{\n\n    transform:translateY(-5px);\n\n    border-color:#60a5fa;\n\n    box-shadow:\n        0 30px 80px rgba(37,99,235,.35),\n        0 0 40px rgba(139,92,246,.15);\n\n}\n\nform:hover::after{\n\n    left:180%;\n\n}\n/* ==========================\n   INPUTS\n========================== */\n\ninput,\ntextarea,\nselect{\n\n    width:100%;\n\n    padding:16px 18px;\n\n    border-radius:15px;\n\n    border:1px solid rgba(255,255,255,.12);\n\n    background:\n\n        linear-gradient(\n\n            180deg,\n\n            rgba(255,255,255,.12),\n\n            rgba(255,255,255,.05)\n\n        );\n\n    color:white;\n\n    font-size:15px;\n\n    transition:.35s;\n\n    box-sizing:border-box;\n\n    position:relative;\n\n}\n\n/* Hover */\n\ninput:hover,\ntextarea:hover,\nselect:hover{\n\n    border-color:#38bdf8;\n\n    background:\n\n        linear-gradient(\n\n            180deg,\n\n            rgba(255,255,255,.18),\n\n            rgba(255,255,255,.08)\n\n        );\n\n    box-shadow:\n\n        0 8px 20px rgba(59,130,246,.15);\n\n}\n\n/* Focus */\n\ninput:focus,\ntextarea:focus,\nselect:focus{\n\n    outline:none;\n\n    transform:translateY(-3px);\n\n    border-color:#60a5fa;\n\n    background:\n\n        linear-gradient(\n\n            180deg,\n\n            rgba(255,255,255,.22),\n\n            rgba(255,255,255,.10)\n\n        );\n\n    box-shadow:\n\n        0 0 0 4px rgba(96,165,250,.18),\n\n        0 15px 35px rgba(59,130,246,.22);\n\n}\n\n/* Placeholder */\n\ninput::placeholder,\ntextarea::placeholder{\n\n    color:rgba(255,255,255,.55);\n\n}\n@keyframes aurora{\n\n    0%{\n\n        transform:translate(-15%,-10%) rotate(0deg);\n\n    }\n\n    50%{\n\n        transform:translate(15%,10%) rotate(180deg);\n\n    }\n\n    100%{\n\n        transform:translate(-15%,-10%) rotate(360deg);\n\n    }\n\n}"
+        }
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        768,
+        352
+      ],
+      "id": "ffa2a06a-c7ab-4e70-bc90-fd463a520cd1",
+      "name": "On form submission",
+      "webhookId": "0b3c4e3d-fd9d-47d0-89a5-d2badd7acb08"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fcce06e4-8cc3-40cf-a80f-60f132a41966",
+              "name": "Lead ID",
+              "value": "=LEAD-{{$now.format('yyyyMMdd-HHmmss')}}-{{Math.floor(Math.random()*1000).toString().padStart(3,'0')}}",
+              "type": "string"
+            },
+            {
+              "id": "d51b9212-bbe5-40cd-8745-7542cb3ace19",
+              "name": "Last Updated",
+              "value": "={{ $now.toFormat(\"yyyy-MM-dd HH:mm:ss\") }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1440,
+        544
+      ],
+      "id": "89811e71-cef7-413d-9510-4c2709ce434c",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1oO6JW9d6fj9qkIuO3njRrDOQTD-elAyo6PHBy8bLLzM",
+          "mode": "list",
+          "cachedResultName": "Valken VC Lead Spreadsheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1oO6JW9d6fj9qkIuO3njRrDOQTD-elAyo6PHBy8bLLzM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1oO6JW9d6fj9qkIuO3njRrDOQTD-elAyo6PHBy8bLLzM/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Email",
+              "lookupValue": "={{ $json[\"Email Adress\"] }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        992,
+        352
+      ],
+      "id": "4024012a-4a61-426d-906a-30acc94100ec",
+      "name": "Get row(s) in sheet",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "GnwcpyRyEIzWdsO2",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "3ca600d1-ccc3-47ab-93c5-485761da1dcb",
+              "leftValue": "={{ $json.Email }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1216,
+        352
+      ],
+      "id": "c449a3e4-d1b2-4184-b7d2-9f047d15d6a6",
+      "name": "ifLeadExists"
+    },
+    {
+      "parameters": {
+        "content": "Simple CRM that is triggered by a submitted form. \n* Workflow *\nNode 1. Customer submits form. \nNode 2. Checks for Spreadsheet in Google Drive\nNode 3. If Lead exists:\n     Node 3.A. True Branch updates the rows in the sheet.\n     Node 3.B. False Branch, means it's a NEW LEAD. It generates a unique LEAD ID for the NEW CUSTOMER. \nNode 4. Append Rows node appends the row with the NEW CUSTOMER.\n\n",
+        "height": 256,
+        "width": 608
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        656,
+        -544
+      ],
+      "id": "889a3c88-32eb-40df-b30b-c12d55fb84fa",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "height": 256,
+        "width": 592,
+        "color": "#8CCDE3"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1296,
+        -544
+      ],
+      "id": "c553c915-90bb-4dd7-afbb-75b5813cbee5",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1oO6JW9d6fj9qkIuO3njRrDOQTD-elAyo6PHBy8bLLzM",
+          "mode": "list",
+          "cachedResultName": "Valken VC Lead Spreadsheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1oO6JW9d6fj9qkIuO3njRrDOQTD-elAyo6PHBy8bLLzM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1oO6JW9d6fj9qkIuO3njRrDOQTD-elAyo6PHBy8bLLzM/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Date Submitted": "={{ $json['Date Submitted'] }}",
+            "First Name": "={{ $json['First Name'] }}",
+            "Last Name": "={{ $json['Last Name'] }}",
+            "Company": "={{ $json.Company }}",
+            "Job Title": "={{ $json['Job Title'] }}",
+            "Email": "={{ $json.Email }}",
+            "Phone": "={{ $json.Phone }}",
+            "Notes": "={{ $json.Notes }}"
+          },
+          "matchingColumns": [
+            "Email"
+          ],
+          "schema": [
+            {
+              "id": "Lead ID",
+              "displayName": "Lead ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Date Submitted",
+              "displayName": "Date Submitted",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Last Updated",
+              "displayName": "Last Updated",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "First Name",
+              "displayName": "First Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Last Name",
+              "displayName": "Last Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Company",
+              "displayName": "Company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Job Title",
+              "displayName": "Job Title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Lead Source",
+              "displayName": "Lead Source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Priority",
+              "displayName": "Priority",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Assigned To",
+              "displayName": "Assigned To",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Last Contacted",
+              "displayName": "Last Contacted",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Notes",
+              "displayName": "Notes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1616,
+        64
+      ],
+      "id": "3ecad355-b971-4bff-83d2-2e6b09f7b64f",
+      "name": "updateLead Sheet"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1oO6JW9d6fj9qkIuO3njRrDOQTD-elAyo6PHBy8bLLzM",
+          "mode": "list",
+          "cachedResultName": "Valken VC Lead Spreadsheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1oO6JW9d6fj9qkIuO3njRrDOQTD-elAyo6PHBy8bLLzM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1oO6JW9d6fj9qkIuO3njRrDOQTD-elAyo6PHBy8bLLzM/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Lead ID": "={{ $json['Lead ID'] }}",
+            "Date Submitted": "={{ $('On form submission').item.json.submittedAt }}",
+            "First Name": "={{ $('On form submission').item.json['First Name'] }}",
+            "Last Name": "={{ $('On form submission').item.json['Last Name'] }}",
+            "Company": "={{ $('On form submission').item.json['Name of Company'] }}",
+            "Job Title": "={{ $('On form submission').item.json['Company Title'] }}",
+            "Email": "={{ $('On form submission').item.json['Email Adress'] }}",
+            "Phone": "={{ $('On form submission').item.json['Phone Number'] }}",
+            "Notes": "={{ $('On form submission').item.json.Notes }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Lead ID",
+              "displayName": "Lead ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Date Submitted",
+              "displayName": "Date Submitted",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Last Updated",
+              "displayName": "Last Updated",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "First Name",
+              "displayName": "First Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Last Name",
+              "displayName": "Last Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Company",
+              "displayName": "Company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Job Title",
+              "displayName": "Job Title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Lead Source",
+              "displayName": "Lead Source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Priority",
+              "displayName": "Priority",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Assigned To",
+              "displayName": "Assigned To",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Last Contacted",
+              "displayName": "Last Contacted",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Notes",
+              "displayName": "Notes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1616,
+        544
+      ],
+      "id": "ea9fa3ff-3593-4a42-b5ab-22ca169234ab",
+      "name": "newLead Sheet"
+    },
+    {
+      "parameters": {
+        "sendTo": "jan.agbuya.gcpn8n@gmail.com",
+        "subject": "=Thank you for contacting Acme Digital Solutions",
+        "message": "=<div style=\"font-family:Arial,Helvetica,sans-serif;background:#f4f7fb;padding:30px;\">\n\n<table width=\"700\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:white;border-radius:10px;overflow:hidden;border:1px solid #e5e7eb;\">\n\n<tr>\n<td style=\"background:#2563eb;padding:30px;text-align:center;color:white;\">\n\n<h1 style=\"margin:0;\">\nAcme Digital Solutions\n</h1>\n\n<p style=\"margin-top:8px;\">\nThank you for reaching out.\n</p>\n\n</td>\n</tr>\n\n<tr>\n<td style=\"padding:35px;\">\n\n<p>Hello <strong>{{ $json[\"First Name\"] }}</strong>,</p>\n\n<p>\nThank you for contacting <strong>Acme Digital Solutions</strong>.\nWe appreciate your interest and have successfully received your inquiry.\n</p>\n\n<p>\nOur team is currently reviewing the information you submitted. A representative will contact you as soon as possible to discuss your requirements and answer any questions you may have.\n</p>\n\n<table width=\"100%\" cellpadding=\"10\" style=\"background:#f8fafc;border-radius:8px;border:1px solid #e5e7eb;\">\n\n<tr>\n<td width=\"180\"><strong>Reference ID</strong></td>\n<td>{{ $json[\"Lead ID\"] }}</td>\n</tr>\n\n<tr>\n<td><strong>Name</strong></td>\n<td>{{ $json[\"First Name\"] }} {{ $json[\"Last Name\"] }}</td>\n</tr>\n\n<tr>\n<td><strong>Company</strong></td>\n<td>{{ $json[\"Company\"] }}</td>\n</tr>\n\n<tr>\n<td><strong>Email</strong></td>\n<td>{{ $json[\"Email\"] }}</td>\n</tr>\n\n</table>\n\n<br>\n\n<div style=\"background:#eff6ff;padding:18px;border-left:5px solid #2563eb;\">\nOur normal response time is within <strong>1 business day</strong>.\n</div>\n\n<br>\n\n<p>\nIf you need to provide additional information before we contact you, simply reply to this email and one of our team members will assist you.\n</p>\n\n<p>\n\nBest regards,<br><br>\n\n<strong>Acme Digital Solutions</strong><br>\nCustomer Success Team\n\n</p>\n\n</td>\n</tr>\n\n<tr>\n<td style=\"background:#f9fafb;padding:18px;text-align:center;font-size:12px;color:#666;\">\nThis is an automated confirmation email. Please do not reply unless you wish to add more information to your inquiry.\n</td>\n</tr>\n\n</table>\n\n</div>",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1824,
+        64
+      ],
+      "id": "0ba004bb-6f46-4fba-a2e0-ea6da4d96b37",
+      "name": "customerEmailforUpdate",
+      "webhookId": "21c82264-3b3e-4768-83e5-4b02c699dc7e"
+    },
+    {
+      "parameters": {
+        "sendTo": "jan.agbuya.gcpn8n@gmail.com",
+        "subject": "=We've Received Your Inquiry – Valken VC",
+        "message": "=<div style=\"font-family:Arial,Helvetica,sans-serif;background:#f4f7fb;padding:30px;\">\n\n<table width=\"700\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:white;border-radius:10px;overflow:hidden;border:1px solid #e5e7eb;\">\n\n<tr>\n<td style=\"background:#2563eb;padding:30px;text-align:center;color:white;\">\n\n<h1 style=\"margin:0;\">\nAcme Digital Solutions\n</h1>\n\n<p style=\"margin-top:8px;\">\nThank you for reaching out.\n</p>\n\n</td>\n</tr>\n\n<tr>\n<td style=\"padding:35px;\">\n\n<p>Hello <strong>{{ $json[\"First Name\"] }}</strong>,</p>\n\n<p>\nThank you for contacting <strong>Acme Digital Solutions</strong>.\nWe appreciate your interest and have successfully received your inquiry.\n</p>\n\n<p>\nOur team is currently reviewing the information you submitted. A representative will contact you as soon as possible to discuss your requirements and answer any questions you may have.\n</p>\n\n<table width=\"100%\" cellpadding=\"10\" style=\"background:#f8fafc;border-radius:8px;border:1px solid #e5e7eb;\">\n\n<tr>\n<td width=\"180\"><strong>Reference ID</strong></td>\n<td>{{ $json[\"Lead ID\"] }}</td>\n</tr>\n\n<tr>\n<td><strong>Name</strong></td>\n<td>{{ $json[\"First Name\"] }} {{ $json[\"Last Name\"] }}</td>\n</tr>\n\n<tr>\n<td><strong>Company</strong></td>\n<td>{{ $json[\"Company\"] }}</td>\n</tr>\n\n<tr>\n<td><strong>Email</strong></td>\n<td>{{ $json[\"Email\"] }}</td>\n</tr>\n\n</table>\n\n<br>\n\n<div style=\"background:#eff6ff;padding:18px;border-left:5px solid #2563eb;\">\nOur normal response time is within <strong>1 business day</strong>.\n</div>\n\n<br>\n\n<p>\nIf you need to provide additional information before we contact you, simply reply to this email and one of our team members will assist you.\n</p>\n\n<p>\n\nBest regards,<br><br>\n\n<strong>Acme Digital Solutions</strong><br>\nCustomer Success Team\n\n</p>\n\n</td>\n</tr>\n\n<tr>\n<td style=\"background:#f9fafb;padding:18px;text-align:center;font-size:12px;color:#666;\">\nThis is an automated confirmation email. Please do not reply unless you wish to add more information to your inquiry.\n</td>\n</tr>\n\n</table>\n\n</div>",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1808,
+        544
+      ],
+      "id": "87046b30-d114-434f-ab25-ad27d237461d",
+      "name": "customerEmailforNewLead",
+      "webhookId": "21c82264-3b3e-4768-83e5-4b02c699dc7e"
+    },
+    {
+      "parameters": {
+        "sendTo": "jan.agbuya.gcpn8n@gmail.com",
+        "subject": "=🔔 New CRM Lead Received – {{ $json[\"First Name\"] }} {{ $json[\"Last Name\"] }}",
+        "message": "=<div style=\"font-family:Arial,Helvetica,sans-serif;background:#f4f7fb;padding:30px;\">\n\n<table width=\"700\" align=\"center\" cellpadding=\"0\" cellspacing=\"0\" style=\"background:#ffffff;border-radius:10px;overflow:hidden;border:1px solid #e5e7eb;\">\n\n<tr>\n<td style=\"background:#2563eb;padding:24px;color:white;\">\n<h2 style=\"margin:0;\">📥 New CRM Lead Notification</h2>\n<p style=\"margin:5px 0 0 0;font-size:14px;\">\nA new lead has been submitted through the CRM.\n</p>\n</td>\n</tr>\n\n<tr>\n<td style=\"padding:30px;\">\n\n<table width=\"100%\" cellpadding=\"8\">\n\n<tr>\n<td width=\"180\"><strong>Lead ID</strong></td>\n<td>{{ $json[\"Lead ID\"] }}</td>\n</tr>\n\n<tr>\n<td><strong>Name</strong></td>\n<td>{{ $json[\"First Name\"] }} {{ $json[\"Last Name\"] }}</td>\n</tr>\n\n<tr>\n<td><strong>Company</strong></td>\n<td>{{ $json[\"Company\"] }}</td>\n</tr>\n\n<tr>\n<td><strong>Job Title</strong></td>\n<td>{{ $json[\"Job Title\"] }}</td>\n</tr>\n\n<tr>\n<td><strong>Email</strong></td>\n<td>{{ $json[\"Email\"] }}</td>\n</tr>\n\n<tr>\n<td><strong>Phone</strong></td>\n<td>{{ $json[\"Phone\"] }}</td>\n</tr>\n\n<tr>\n<td><strong>Lead Source</strong></td>\n<td>{{ $json[\"Lead Source\"] }}</td>\n</tr>\n\n<tr>\n<td><strong>Priority</strong></td>\n<td>{{ $json[\"Priority\"] }}</td>\n</tr>\n\n<tr>\n<td><strong>Status</strong></td>\n<td>{{ $json[\"Status\"] }}</td>\n</tr>\n\n<tr>\n<td><strong>Notes</strong></td>\n<td>{{ $json[\"Notes\"] }}</td>\n</tr>\n\n</table>\n\n<br>\n\n<div style=\"padding:18px;background:#eef4ff;border-left:5px solid #2563eb;\">\nPlease review this lead and begin follow-up as soon as possible.\n</div>\n\n</td>\n</tr>\n\n<tr>\n<td style=\"background:#f9fafb;padding:20px;font-size:12px;color:#666;text-align:center;\">\nCRM Automation • Powered by n8n\n</td>\n</tr>\n\n</table>\n\n</div>",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1808,
+        768
+      ],
+      "id": "fb0595b2-2f37-4c15-9c25-07120f39d3f9",
+      "name": "newLeadGroup",
+      "webhookId": "21c82264-3b3e-4768-83e5-4b02c699dc7e"
+    },
+    {
+      "parameters": {
+        "sendTo": "jan.agbuya.gcpn8n@gmail.com",
+        "subject": "=🚨 New CRM Lead - {{$json[\"Company\"]}}",
+        "message": "=An updated lead has been submitted through the CRM.\n\n**Lead Details**\n\n**Lead ID:** {{ $('Get row(s) in sheet').item.json['Lead ID'] }}\n\n**Name:** {{ $json[\"First Name\"] }} {{ $json[\"Last Name\"] }}\n\n**Company:** {{ $json[\"Company\"] }}\n\n**Job Title:** {{ $json[\"Job Title\"] }}\n\n**Email:** {{ $json[\"Email\"] }}\n\n**Phone:** {{ $json[\"Phone\"] }}\n\n**Submitted:** {{ $json[\"Date Submitted\"] }}\n\n**Inquiry**\n\n{{ $json[\"Notes\"] }}\n\n---\n\n**Recommended Next Steps**\n\n* Contact the lead within 24 hours.\n* Update the CRM status after the first contact.\n* Record any follow-up notes in the CRM.\n\nThis is an automated notification from the Valken VC CRM.\n",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1824,
+        -96
+      ],
+      "id": "296c8e55-58c9-4d63-9fc7-2b2cae58500f",
+      "name": "updateLeadGroup",
+      "webhookId": "21c82264-3b3e-4768-83e5-4b02c699dc7e"
+    },
+    {
+      "parameters": {
+        "content": "Existing Lead Branch//For Update\n\n",
+        "height": 432,
+        "width": 656,
+        "color": "#324E3C"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1424,
+        -144
+      ],
+      "id": "3a9a3abf-a8d4-4f28-9520-a4deaadd5a21",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "content": "New Lead Branch\n\n\n",
+        "height": 432,
+        "width": 656,
+        "color": "#324E3C"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1424,
+        496
+      ],
+      "id": "d5e37bd6-d9c3-4fd4-a45c-82522a8c60ba",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "728a61fd-b37a-4e0d-aada-c77b9781c252",
+              "name": "Last Updated",
+              "value": "={{ $now.toFormat(\"yyyy-MM-dd HH:mm:ss\") }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1440,
+        64
+      ],
+      "id": "110f2f6c-6aad-402f-9654-2a05be0651e2",
+      "name": "Edit Fields1"
+    }
+  ],
+  "pinData": {
+    "Edit Fields": [
+      {
+        "json": {
+          "name": "First item",
+          "code": 1
+        }
+      },
+      {
+        "json": {
+          "name": "Second item",
+          "code": 2
+        }
+      }
+    ]
+  },
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "newLead Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "ifLeadExists",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ifLeadExists": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "updateLead Sheet": {
+      "main": [
+        [
+          {
+            "node": "updateLeadGroup",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "customerEmailforUpdate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "newLead Sheet": {
+      "main": [
+        [
+          {
+            "node": "newLeadGroup",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "customerEmailforNewLead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "updateLead Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "7b297dd1-9bfa-4e86-a95a-ad88baad9716",
+  "meta": {
+    "instanceId": "77be21ef9f5d4409dfcbda86b117b11f6048ab2f46047ef7500723f7bd7b5539"
+  },
+  "nodeGroups": [],
+  "id": "pYxYognYzM74yxSO",
+  "tags": []
+}
