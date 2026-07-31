@@ -109,7 +109,7 @@
           "value": "gid=0",
           "mode": "list",
           "cachedResultName": "Leads",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1oO6JW9d6fj9qkIuO3njRrDOQTD-elAyo6PHBy8bLLzM/edit#gid=0"
+          "cachedResultUrl": "SampleSheetURL"
         },
         "filtersUI": {
           "values": [
@@ -216,7 +216,7 @@
           "value": "gid=0",
           "mode": "list",
           "cachedResultName": "Leads",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1oO6JW9d6fj9qkIuO3njRrDOQTD-elAyo6PHBy8bLLzM/edit#gid=0"
+          "cachedResultUrl": "SampleSheetURL"
         },
         "columns": {
           "mappingMode": "defineBelow",
@@ -411,7 +411,7 @@
           "value": "gid=0",
           "mode": "list",
           "cachedResultName": "Leads",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1oO6JW9d6fj9qkIuO3njRrDOQTD-elAyo6PHBy8bLLzM/edit#gid=0"
+          "cachedResultUrl": "SampleSheetURL"
         },
         "columns": {
           "mappingMode": "defineBelow",
